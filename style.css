@@ -4,159 +4,259 @@
 }
 
 :root {
-  --bg: #0d1728;
-  --card: #172a42;
-  --gold: #ffda91;
-  --muted: #b6c7d9;
+  --bg: #071323;
+  --card: rgba(20, 40, 65, 0.78);
+  --card-light: rgba(36, 61, 89, 0.72);
+  --gold: #f5d69a;
+  --gold-light: #ffe8bd;
+  --muted: #aebfd2;
+  --white: #ffffff;
+  --border: rgba(255, 255, 255, 0.12);
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg);
 }
 
 body {
   margin: 0;
   min-height: 100vh;
-  color: #fff;
+  color: var(--white);
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+
   background:
-    radial-gradient(circle at 50% 5%, #294565 0, transparent 42%),
-    linear-gradient(160deg, #101d30, #091321);
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(76, 126, 177, 0.30),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 0% 50%,
+      rgba(44, 91, 135, 0.14),
+      transparent 40%
+    ),
+    linear-gradient(
+      155deg,
+      #10243b 0%,
+      #091729 48%,
+      #050e1b 100%
+    );
+
+  background-attachment: fixed;
 }
 
 .app {
+  position: relative;
   width: min(100%, 560px);
   margin: 0 auto;
   padding:
-    calc(16px + env(safe-area-inset-top))
-    14px
-    calc(20px + env(safe-area-inset-bottom));
+    calc(20px + env(safe-area-inset-top))
+    15px
+    calc(25px + env(safe-area-inset-bottom));
 }
+
+/* HEADER */
 
 .topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
+  gap: 10px;
+  margin-bottom: 22px;
 }
 
 .brand {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 750;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
 }
 
 .brand-icon {
-  color: #9de0ff;
-  font-size: 23px;
+  color: #b7e9ff;
+  font-size: 25px;
+  filter: drop-shadow(0 0 9px #8bdcff80);
 }
 
 .live {
-  color: #b9d1e4;
+  display: flex;
+  align-items: center;
+  color: #c4d5e8;
   font-size: 10px;
   white-space: nowrap;
 }
 
 .live i {
   display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 5px;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
   border-radius: 50%;
   background: #64e6a1;
-  box-shadow: 0 0 9px #64e6a1;
+  box-shadow: 0 0 12px #64e6a1;
 }
+
+/* INTRO CARD */
 
 .intro {
   position: relative;
   overflow: hidden;
-  padding: 22px 14px 20px;
+  padding: 28px 16px 25px;
   text-align: center;
-  border: 1px solid #ffffff18;
-  border-radius: 25px;
-  background: linear-gradient(145deg, #233f5d, #14283f);
-  box-shadow: 0 15px 40px #0004;
+
+  border: 1px solid var(--border);
+  border-radius: 28px;
+
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(112, 160, 204, 0.15),
+      transparent 60%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(41, 69, 99, 0.88),
+      rgba(16, 36, 59, 0.92)
+    );
+
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.intro::before {
+  content: "";
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  width: 260px;
+  height: 260px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: rgba(126, 185, 231, 0.10);
+  filter: blur(55px);
+  pointer-events: none;
 }
 
 .eyebrow {
-  color: #c4d9ed;
+  position: relative;
+  color: #c5d9ec;
   font-size: 10px;
-  letter-spacing: 2px;
+  font-weight: 700;
+  letter-spacing: 3px;
 }
 
 .santa-icon {
-  margin: 12px 0 2px;
-  font-size: 76px;
+  position: relative;
+  margin: 17px 0 5px;
+  font-size: 84px;
   line-height: 1.2;
-  filter: drop-shadow(0 8px 12px #0004);
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.35));
 }
 
 .intro h1 {
-  margin: 4px 0;
-  font-size: 25px;
-  font-weight: 800;
+  position: relative;
+  margin: 8px 0;
+  color: #fff;
+  font-size: 29px;
+  font-weight: 850;
+  letter-spacing: -1px;
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.2);
 }
 
 .intro p {
-  margin: 5px 0 0;
-  color: #c2d3e4;
-  font-size: 13px;
+  position: relative;
+  margin: 7px 0 0;
+  color: #c6d6e8;
+  font-size: 14px;
 }
 
 .snowflake {
   position: absolute;
-  color: #dff4ff;
-  opacity: .6;
-  animation: snow 2s ease-in-out infinite alternate;
+  color: #e4f5ff;
+  opacity: 0.65;
+  pointer-events: none;
+  animation: snow 3s ease-in-out infinite alternate;
+  filter: drop-shadow(0 0 8px #c9eaff);
 }
 
 .snowflake-one {
-  top: 38px;
+  top: 50px;
   left: 12%;
-  font-size: 22px;
+  font-size: 24px;
 }
 
 .snowflake-two {
   right: 12%;
-  bottom: 30px;
-  font-size: 25px;
+  bottom: 40px;
+  font-size: 26px;
+  animation-delay: 1s;
 }
 
+/* VIDEO SECTION */
+
 .call-section {
-  margin-top: 17px;
-  padding: 13px;
-  border: 1px solid #ffffff20;
-  border-radius: 22px;
-  background: #172a42;
-  box-shadow: 0 12px 35px #0004;
+  position: relative;
+  margin-top: 20px;
+  padding: 17px;
+
+  border: 1px solid var(--border);
+  border-radius: 26px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(28, 49, 73, 0.92),
+      rgba(13, 29, 48, 0.96)
+    );
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .call-heading {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  margin: 3px 0 13px;
-  color: #d4e5f4;
-  font-size: 10px;
-  font-weight: 750;
-  letter-spacing: 1.5px;
+  gap: 9px;
+  margin: 3px 0 17px;
+
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
 }
 
 .call-dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #65e6a0;
-  box-shadow: 0 0 9px #65e6a0;
+  background: #66e9a5;
+  box-shadow:
+    0 0 8px #66e9a5,
+    0 0 18px rgba(102, 233, 165, 0.5);
 }
 
+/* VIDEO FRAME */
+
 .avatar-frame {
+  position: relative;
   overflow: hidden;
   width: 100%;
   min-height: 620px;
-  border: 1px solid #ffffff20;
-  border-radius: 16px;
-  background: #0b1421;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 22px;
+
+  background: #101b29;
+
+  box-shadow:
+    0 12px 35px rgba(0, 0, 0, 0.3),
+    0 0 25px rgba(120, 171, 216, 0.08);
 }
 
 .avatar-frame iframe {
@@ -164,62 +264,83 @@ body {
   width: 100%;
   height: 640px;
   border: 0;
-  background: #0b1421;
+  background: #101b29;
 }
 
+/* HINT */
+
 .call-hint {
-  margin: 12px 5px 3px;
-  color: #b4c6d9;
+  margin: 16px 7px 4px;
+  color: #b8cadd;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.7;
   text-align: center;
 }
+
+/* INFO CARD */
 
 .info-card {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  margin-top: 15px;
-  padding: 15px;
-  border: 1px solid #ffffff18;
-  border-radius: 18px;
-  background: #172a42;
+  gap: 14px;
+  margin-top: 17px;
+  padding: 19px;
+
+  border: 1px solid var(--border);
+  border-radius: 22px;
+
+  background: rgba(24, 45, 68, 0.78);
+
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
 .info-icon {
-  font-size: 28px;
+  flex-shrink: 0;
+  font-size: 30px;
+  filter: drop-shadow(0 4px 8px rgba(255, 218, 145, 0.2));
 }
 
 .info-card h2 {
-  margin: 0 0 5px;
-  font-size: 14px;
+  margin: 1px 0 7px;
+  color: var(--gold-light);
+  font-size: 15px;
+  font-weight: 750;
 }
 
 .info-card p {
   margin: 0;
-  color: #b7c8da;
+  color: #b8cadd;
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.7;
 }
 
+/* FOOTER */
+
 footer {
-  padding: 19px 0 5px;
-  color: #8196ad;
-  font-size: 10px;
+  padding: 23px 0 7px;
+  color: #8197ae;
+  font-size: 11px;
   text-align: center;
+  letter-spacing: 0.3px;
 }
+
+/* ANIMATIONS */
 
 @keyframes snow {
   from {
-    opacity: .25;
+    opacity: 0.3;
     transform: translateY(0) rotate(0);
   }
 
   to {
-    opacity: .9;
-    transform: translateY(-5px) rotate(20deg);
+    opacity: 0.9;
+    transform: translateY(-8px) rotate(25deg);
   }
 }
+
+/* MOBILE */
 
 @media (max-width: 380px) {
   .app {
@@ -227,15 +348,50 @@ footer {
     padding-right: 10px;
   }
 
+  .brand {
+    font-size: 13px;
+  }
+
+  .intro {
+    padding: 24px 12px 22px;
+    border-radius: 23px;
+  }
+
   .intro h1 {
-    font-size: 22px;
+    font-size: 25px;
+  }
+
+  .santa-icon {
+    font-size: 75px;
+  }
+
+  .call-section {
+    padding: 12px;
+    border-radius: 22px;
   }
 
   .avatar-frame {
     min-height: 600px;
+    border-radius: 17px;
   }
 
   .avatar-frame iframe {
     height: 620px;
+  }
+
+  .info-card {
+    padding: 15px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
   }
 }
