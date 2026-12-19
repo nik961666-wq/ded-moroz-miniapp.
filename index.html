@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -11,60 +12,60 @@
 <body>
   <main class="app">
     <header class="topbar">
-      <div class="brand"><span class="brand-icon">❄</span><span>Звонок Деду Морозу</span></div>
-      <span class="live"><i></i> Новогодняя линия</span>
+      <div class="brand">
+        <span class="brand-icon">❄</span>
+        <span>Звонок Деду Морозу</span>
+      </div>
+      <span class="live"><i></i> Северный полюс онлайн</span>
     </header>
 
-    <section class="call-card" aria-label="Экран звонка">
-      <div class="snow snow-a">✦</div><div class="snow snow-b">❄</div><div class="snow snow-c">✧</div>
-      <div class="eyebrow">СЕВЕРНЫЙ ПОЛЮС · ОНЛАЙН</div>
-      <div class="santa-wrap" id="santaWrap">
-        <div class="halo"></div>
-        <div class="santa" id="santa">
-          <div class="hat"><div class="hat-fold"></div><div class="hat-ball"></div></div>
-          <div class="hair hair-left"></div><div class="hair hair-right"></div>
-          <div class="face">
-            <div class="brow brow-left"></div><div class="brow brow-right"></div>
-            <div class="eyes"><i></i><i></i></div>
-            <div class="nose"></div>
-            <div class="moustache"><i></i><i></i></div>
-            <div class="mouth" id="mouth"><i></i></div>
-            <div class="cheek cheek-left"></div><div class="cheek cheek-right"></div>
-          </div>
-          <div class="beard"><div class="beard-line"></div></div>
-          <div class="coat"><div class="coat-fur"></div><div class="coat-button b1"></div><div class="coat-button b2"></div></div>
-        </div>
-      </div>
+    <section class="intro">
+      <div class="snowflake snowflake-one">✦</div>
+      <div class="snowflake snowflake-two">❄</div>
+      <div class="eyebrow">ВОЛШЕБНЫЙ ВИДЕОЗВОНОК</div>
+      <div class="santa-icon">🎅</div>
       <h1>Дедушка Мороз</h1>
-      <p class="subtitle" id="status">Ждёт тебя на волшебный звонок</p>
-      <div class="timer" id="timer">03:00</div>
-      <div class="timer-label">ВРЕМЯ ЗВОНКА</div>
-      <div class="wave" id="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <p>Он уже ждёт встречи с тобой!</p>
     </section>
 
-    <section class="controls">
-      <button class="call-button" id="startBtn"><span>☎</span> Позвонить Деду Морозу</button>
-      <div class="secondary-controls">
-        <button class="round-btn" id="micBtn" disabled aria-label="Микрофон">🎙</button>
-        <button class="round-btn end-btn" id="endBtn" disabled aria-label="Завершить звонок">✕</button>
-        <button class="round-btn" id="repeatBtn" disabled aria-label="Повторить ответ">🔊</button>
+    <section class="call-section">
+      <div class="call-heading">
+        <span class="call-dot"></span>
+        <span>ТВОЙ ВИДЕОЗВОНОК</span>
       </div>
-      <p class="hint" id="hint">Нажми на кнопку, чтобы начать разговор</p>
+
+      <div class="avatar-frame">
+        <iframe
+          id="talkingAvatar"
+          src="https://app.talking-avatar.dev/agent/f865d495-603b-4f96-b5c6-6b4672544604?embed=1"
+          title="Видеозвонок с Дедом Морозом"
+          allow="microphone; autoplay"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <p class="call-hint">
+        Нажми кнопку начала разговора в окне Дедушки Мороза
+        и разреши доступ к микрофону.
+      </p>
     </section>
 
-    <section class="chat-panel">
-      <div class="chat-title">Наш разговор</div>
-      <div class="messages" id="messages">
-        <div class="message santa-message">Хо-хо-хо! Скоро мы с тобой познакомимся! 🎅</div>
+    <section class="info-card">
+      <div class="info-icon">🎄</div>
+      <div>
+        <h2>Поговори с Дедушкой Морозом</h2>
+        <p>
+          Расскажи, как тебя зовут, сколько тебе лет
+          и какой подарок ты загадал на Новый год.
+        </p>
       </div>
-      <form id="textForm" class="text-form">
-        <input id="textInput" type="text" maxlength="180" placeholder="Напиши Деду Морозу…" autocomplete="off">
-        <button type="submit" aria-label="Отправить">➤</button>
-      </form>
-      <p class="small-note">Первая версия работает без платного ИИ: ответы пока сценарные, голос зависит от браузера и устройства.</p>
     </section>
-    <footer>Сделано с ❄ для новогоднего чуда</footer>
+
+    <footer>
+      Сделано с ❄ для новогоднего чуда
+    </footer>
   </main>
+
   <script src="app.js"></script>
 </body>
 </html>
