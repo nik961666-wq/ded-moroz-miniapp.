@@ -8,7 +8,7 @@
   <meta name="description" content="Волшебный видеозвонок с Дедушкой Морозом.">
   <title>Волшебный звонок Деду Морозу</title>
   <link rel="preconnect" href="https://app.talking-avatar.dev">
-  <link rel="stylesheet" href="style.css?v=4.2">
+  <link rel="stylesheet" href="style.css?v=4.3">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -81,7 +81,7 @@
           <h2 id="call-title">Твой видеозвонок</h2>
         </div>
         <div class="call-header-actions">
-          <button class="expand-call" id="expandCall" type="button"
+          <button class="expand-call is-hidden" id="expandCall" type="button"
                   aria-label="Развернуть видеозвонок на весь экран"
                   aria-controls="avatarFrame" aria-pressed="false">
             <span class="expand-icon" aria-hidden="true">⛶</span>
@@ -91,23 +91,34 @@
         </div>
       </div>
 
-      <div class="avatar-frame" id="avatarFrame">
+      <div class="avatar-frame is-idle" id="avatarFrame">
+        <div class="precall-screen" id="precallScreen">
+          <img class="precall-image" src="santa-hero.webp" alt="Дедушка Мороз ждёт твоего звонка">
+          <div class="precall-shade"></div>
+          <div class="precall-content">
+            <span class="precall-status"><i></i> СЕВЕРНЫЙ ПОЛЮС НА СВЯЗИ</span>
+            <h3>Дедушка Мороз<br><em>ждёт твоего звонка</em></h3>
+            <p>Нажми кнопку — и отправим вызов на Северный полюс.</p>
+            <button class="start-call-button" id="startCallButton" type="button">
+              <span aria-hidden="true">☎</span> Позвонить
+            </button>
+          </div>
+        </div>
+        <div class="connecting-screen" id="connectingScreen" hidden aria-live="polite">
+          <div class="connecting-snow">❄</div>
+          <div class="connecting-spinner"></div>
+          <h3>Соединяемся с Северным полюсом…</h3>
+          <p>Сейчас откроется видеосвязь</p>
+        </div>
         <button class="close-call" id="closeCall" type="button"
                 aria-label="Свернуть видеозвонок">
           <span aria-hidden="true">×</span>
         </button>
-        <iframe
-          id="talkingAvatar"
-          src="https://app.talking-avatar.dev/agent/0bc8281e-d09e-4531-896a-23aae23cb6fe?embed=1"
-          title="Видеозвонок с Дедушкой Морозом"
-          allow="microphone; autoplay"
-          allowfullscreen>
-        </iframe>
       </div>
 
-      <div class="call-hint">
-        <span class="hint-icon">🎙</span>
-        <p><strong>Твой ход!</strong> Нажми кнопку начала разговора в окне Дедушки Мороза и разреши доступ к микрофону.</p>
+      <div class="call-hint" id="callHint">
+        <span class="hint-icon">🎁</span>
+        <p><strong>Пока звонок не начат.</strong> Дедушка появится только после нажатия кнопки «Позвонить».</p>
       </div>
     </section>
 
@@ -128,6 +139,6 @@
     </footer>
   </main>
 
-  <script src="app.js?v=4.2"></script>
+  <script src="app.js?v=4.3"></script>
 </body>
 </html>

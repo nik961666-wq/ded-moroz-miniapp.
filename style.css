@@ -946,3 +946,43 @@ body.video-expanded footer {
   .call-header .expand-call { min-height: 34px; padding: 6px 9px; font-size: 8px; }
   .call-status { padding: 7px 8px; font-size: 7px; }
 }
+
+
+/* v4.3 — call only starts after the visitor presses the call button */
+.avatar-frame { position:relative; }
+.avatar-frame.is-idle { min-height:560px; height:560px; background:#101a2b; }
+.avatar-frame.is-connecting { display:grid; place-items:center; background:radial-gradient(circle at 50% 40%,#314966,#101a2b 72%); }
+.precall-screen, .connecting-screen { position:absolute; inset:0; overflow:hidden; }
+.precall-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; }
+.precall-shade { position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,16,30,.05) 5%,rgba(8,16,30,.25) 35%,rgba(8,16,30,.96) 100%); }
+.precall-content { position:absolute; z-index:2; left:0; right:0; bottom:0; padding:24px 20px max(24px,env(safe-area-inset-bottom)); text-align:center; }
+.precall-status { display:inline-flex; align-items:center; gap:7px; color:#f0d7a7; font-size:9px; font-weight:800; letter-spacing:1.5px; }
+.precall-status i { width:7px;height:7px;border-radius:50%;background:#75e4a9;box-shadow:0 0 10px #75e4a9; }
+.precall-content h3 { margin:12px 0 7px; color:#fff5e5; font-family:"Playfair Display",Georgia,serif; font-size:clamp(23px,6vw,32px); line-height:1.12; }
+.precall-content h3 em { color:#f0d39b; font-style:normal; }
+.precall-content p { max-width:290px; margin:0 auto 17px; color:#e0d9d4; font-size:11px; line-height:1.55; }
+.start-call-button { display:flex; align-items:center; justify-content:center; gap:10px; width:min(100%,290px); min-height:52px; margin:0 auto; border:1px solid rgba(255,244,218,.65); border-radius:999px; color:#30231f; background:linear-gradient(110deg,#e4c184,#fff0ca 52%,#d8b16e); box-shadow:0 8px 26px rgba(0,0,0,.28),0 0 24px rgba(235,197,126,.2); font:inherit; font-size:14px; font-weight:850; cursor:pointer; }
+.start-call-button span { font-size:19px; }
+.start-call-button:active { transform:scale(.98); }
+.start-call-button:focus-visible { outline:3px solid white; outline-offset:4px; }
+.start-call-button:disabled { opacity:.6; cursor:wait; }
+.connecting-screen { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:24px; text-align:center; color:#fff4e5; background:radial-gradient(circle at 50% 38%,#344b68,#111a2b 72%); }
+.connecting-screen[hidden], .precall-screen[hidden] { display:none !important; }
+.connecting-spinner { width:42px;height:42px;margin:12px 0 20px;border:3px solid rgba(238,211,162,.2);border-top-color:#f0d39b;border-radius:50%;animation:call-spin .9s linear infinite; }
+.connecting-snow { color:#f0d39b;font-size:30px;animation:snow-float 2s ease-in-out infinite alternate; }
+.connecting-screen h3 { margin:0 0 8px;font-family:"Playfair Display",Georgia,serif;font-size:21px; }
+.connecting-screen p { margin:0;color:#c5d3e2;font-size:11px; }
+@keyframes call-spin { to { transform:rotate(360deg); } }
+@keyframes snow-float { to { transform:translateY(-7px) rotate(25deg); opacity:.65; } }
+.expand-call.is-hidden { display:none !important; }
+.avatar-frame.is-live { background:#0b1421; }
+.avatar-frame.is-live iframe { display:block;width:100%;height:100%;min-height:100%;border:0;background:#0b1421; }
+.avatar-frame.is-expanded { position:fixed !important; z-index:1000 !important; inset:0 !important; width:100vw !important; height:100dvh !important; min-height:0 !important; max-width:none !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; background:#080d17 !important; box-shadow:none !important; }
+.avatar-frame.is-expanded iframe { width:100% !important;height:100% !important;min-height:100% !important; }
+.avatar-frame.is-expanded .close-call { display:inline-flex; }
+body.video-expanded { overflow:hidden !important;overscroll-behavior:none; }
+@media(max-width:480px) { .avatar-frame.is-idle { height: min(590px, 72vh); min-height:490px; } .precall-content { padding-left:15px;padding-right:15px; } }
+@media(prefers-reduced-motion:reduce) { .connecting-spinner,.connecting-snow { animation:none; } }
+
+.call-header .expand-call { display:none; }
+.call-header .expand-call:not(.is-hidden) { display:inline-flex; }
