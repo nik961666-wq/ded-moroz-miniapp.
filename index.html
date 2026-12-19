@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101522">
+  <meta name="theme-color" content="#071a35">
+  <meta name="color-scheme" content="dark">
   <meta name="description" content="Волшебный видеозвонок с Дедушкой Морозом.">
   <title>Волшебный звонок Деду Морозу</title>
   <link rel="preconnect" href="https://app.talking-avatar.dev">
@@ -19,13 +20,27 @@
     <span>❄</span><span>✧</span><span>❅</span><span>✦</span><span>❄</span>
   </div>
 
+  <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-snow" aria-hidden="true">❄ <span>✦</span> ❄</div>
+      <img class="welcome-santa" src="santa-hero.webp" alt="Дедушка Мороз приветствует тебя">
+      <p class="welcome-kicker">СЕВЕРНЫЙ ПОЛЮС ВЫХОДИТ НА СВЯЗЬ</p>
+      <h2 id="welcomeTitle">Тебя ждёт<br><em>новогоднее чудо</em></h2>
+      <p class="welcome-text">Дедушка Мороз уже готов с тобой поговорить.</p>
+      <button class="welcome-button" id="welcomeButton" type="button">
+        Войти в сказку <span aria-hidden="true">✦</span>
+      </button>
+      <p class="welcome-note">Приготовь улыбку — скоро вы встретитесь</p>
+    </div>
+  </div>
+
   <main class="app">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Звонок Деду Морозу">
         <span class="brand-mark">❄</span>
-        <span class="brand-name">СЕВЕРНАЯ ПОЧТА</span>
+        <span class="brand-name">ЗВОНОК ДЕДУ МОРОЗУ</span>
       </a>
-      <span class="live"><i></i><span>Дедушка на связи</span></span>
+      <span class="live"><i></i><span>Северный полюс онлайн</span></span>
     </header>
 
     <section class="intro">
@@ -35,21 +50,21 @@
       </div>
 
       <div class="hero-copy">
-        <p class="pretitle">ПРЯМОЙ ВИДЕОЗВОНОК</p>
-        <h1>Поговори<br><em>с Дедушкой Морозом</em></h1>
-        <p class="intro-description">Он уже приготовил для тебя немного волшебства.<br class="desktop-break"> Осталось только поздороваться!</p>
+        <p class="pretitle"><span class="pretitle-star">✧</span> ВОЛШЕБНЫЙ ВИДЕОЗВОНОК</p>
+        <h1>Дедушка<br><em>Мороз</em></h1>
+        <p class="intro-description">Он уже ждёт встречи с тобой!<br class="desktop-break"> Самое время загадать желание.</p>
         <div class="hero-details">
           <span><b>✧</b> Настоящее новогоднее настроение</span>
           <span><b>✧</b> Личный разговор</span>
         </div>
       </div>
 
-      <div class="hero-santa" aria-hidden="true">
+      <div class="hero-santa">
         <div class="santa-halo"></div>
-        <div class="santa-emoji">🎅🏻</div>
-        <span class="hero-star star-a">✦</span>
-        <span class="hero-star star-b">✧</span>
-        <span class="hero-star star-c">❄</span>
+        <img class="hero-santa-image" src="santa-hero.webp" alt="Дедушка Мороз улыбается и приветствует тебя">
+        <span class="hero-star star-a" aria-hidden="true">✦</span>
+        <span class="hero-star star-b" aria-hidden="true">✧</span>
+        <span class="hero-star star-c" aria-hidden="true">❄</span>
       </div>
 
       <div class="hero-bottom">
@@ -62,13 +77,23 @@
     <section class="call-section" aria-labelledby="call-title">
       <div class="call-header">
         <div>
-          <p class="section-kicker">ТВОЯ ЛИЧНАЯ ВСТРЕЧА</p>
-          <h2 id="call-title">Видеозвонок</h2>
+          <p class="section-kicker">СЕВЕРНЫЙ ПОЛЮС · ПРЯМОЙ ЭФИР</p>
+          <h2 id="call-title">Твой видеозвонок</h2>
         </div>
         <div class="call-status"><span class="call-dot"></span> ЭФИР</div>
       </div>
 
-      <div class="avatar-frame">
+      <div class="avatar-frame" id="avatarFrame">
+        <button class="expand-call" id="expandCall" type="button"
+                aria-label="Развернуть видеозвонок на весь экран"
+                aria-controls="avatarFrame" aria-pressed="false">
+          <span class="expand-icon" aria-hidden="true">⛶</span>
+          <span class="expand-label">На весь экран</span>
+        </button>
+        <button class="close-call" id="closeCall" type="button"
+                aria-label="Свернуть видеозвонок">
+          <span aria-hidden="true">×</span>
+        </button>
         <iframe
           id="talkingAvatar"
           src="https://app.talking-avatar.dev/agent/0bc8281e-d09e-4531-896a-23aae23cb6fe?embed=1"
@@ -87,7 +112,7 @@
     <section class="info-card">
       <div class="info-icon" aria-hidden="true">🎁</div>
       <div class="info-copy">
-        <p class="section-kicker">МАЛЕНЬКИЙ СОВЕТ</p>
+        <p class="section-kicker">ПЕРЕД ВСТРЕЧЕЙ</p>
         <h2>Подготовь своё желание</h2>
         <p>Расскажи Дедушке, как тебя зовут, сколько тебе лет и какой подарок ты загадал на Новый год.</p>
       </div>
@@ -96,7 +121,7 @@
 
     <footer>
       <span class="footer-star">✦</span>
-      <span>Создано с теплом и верой в новогоднее чудо</span>
+      <span>Сделано с ❄ для новогоднего чуда</span>
       <span class="footer-star">✦</span>
     </footer>
   </main>
