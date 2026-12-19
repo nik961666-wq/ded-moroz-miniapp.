@@ -80,16 +80,18 @@
           <p class="section-kicker">СЕВЕРНЫЙ ПОЛЮС · ПРЯМОЙ ЭФИР</p>
           <h2 id="call-title">Твой видеозвонок</h2>
         </div>
-        <div class="call-status"><span class="call-dot"></span> ЭФИР</div>
+        <div class="call-header-actions">
+          <button class="expand-call" id="expandCall" type="button"
+                  aria-label="Развернуть видеозвонок на весь экран"
+                  aria-controls="avatarFrame" aria-pressed="false">
+            <span class="expand-icon" aria-hidden="true">⛶</span>
+            <span class="expand-label">На весь экран</span>
+          </button>
+          <div class="call-status"><span class="call-dot"></span> ЭФИР</div>
+        </div>
       </div>
 
       <div class="avatar-frame" id="avatarFrame">
-        <button class="expand-call" id="expandCall" type="button"
-                aria-label="Развернуть видеозвонок на весь экран"
-                aria-controls="avatarFrame" aria-pressed="false">
-          <span class="expand-icon" aria-hidden="true">⛶</span>
-          <span class="expand-label">На весь экран</span>
-        </button>
         <button class="close-call" id="closeCall" type="button"
                 aria-label="Свернуть видеозвонок">
           <span aria-hidden="true">×</span>

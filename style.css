@@ -920,3 +920,29 @@ body.video-expanded footer {
 @media (prefers-reduced-motion: reduce) {
   .avatar-frame { transition: none; }
 }
+
+
+/* v4.1: keep the expand control OUTSIDE the third-party iframe layer */
+.call-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.call-header .expand-call {
+  position: static;
+  min-height: 36px;
+  padding: 7px 12px;
+  border-color: rgba(159, 211, 247, .4);
+  color: #eaf6ff;
+  background: linear-gradient(135deg, rgba(28, 72, 112, .96), rgba(17, 43, 73, .96));
+  box-shadow: 0 5px 18px rgba(0,0,0,.24), 0 0 18px rgba(99, 185, 241, .13);
+}
+.avatar-frame .expand-call { display: none !important; }
+.avatar-frame.is-expanded .close-call { display: inline-flex; }
+@media (max-width: 420px) {
+  .call-header-actions { gap: 6px; }
+  .call-header .expand-call { min-height: 34px; padding: 6px 9px; font-size: 8px; }
+  .call-status { padding: 7px 8px; font-size: 7px; }
+}
