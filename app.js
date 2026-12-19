@@ -1,4 +1,3 @@
-
 (() => {
   const tg = window.Telegram?.WebApp;
 
@@ -7,8 +6,8 @@
     tg.expand();
 
     try {
-      tg.setHeaderColor("#101b2c");
-      tg.setBackgroundColor("#101b2c");
+      tg.setHeaderColor("#171522");
+      tg.setBackgroundColor("#101522");
     } catch (error) {
       console.warn("Не удалось изменить цвет Telegram:", error);
     }
@@ -21,17 +20,16 @@
     return;
   }
 
-  // Подстраиваем высоту под экран телефона.
+  // Высота iframe подстраивается под ширину экрана.
+  // Содержимое самого Talking Avatar оформляется на стороне сервиса.
   function resizeAvatar() {
     const isSmallScreen = window.innerWidth < 480;
     avatarFrame.style.height = isSmallScreen ? "620px" : "680px";
   }
 
   resizeAvatar();
-  window.addEventListener("resize", resizeAvatar);
+  window.addEventListener("resize", resizeAvatar, { passive: true });
 
-  // Важно:
-  // Сам разговор, микрофон и завершение звонка
-  // управляются окном Talking Avatar.
+  // Разговор, микрофон и кнопки внутри iframe управляются Talking Avatar.
   // Страница не вмешивается в работу агента.
 })();
