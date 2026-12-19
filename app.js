@@ -108,7 +108,10 @@
     const preferredHeight = Math.round(window.innerHeight * (isSmallScreen ? 0.76 : 0.78));
     const minHeight = isSmallScreen ? 580 : 620;
     const maxHeight = isSmallScreen ? 700 : 780;
-    avatarFrame.style.height = `${Math.max(minHeight, Math.min(maxHeight, preferredHeight))}px`;
+    const frameShell = document.getElementById("avatarFrame");
+    if (frameShell && !frameShell.classList.contains("is-expanded")) {
+      frameShell.style.height = `${Math.max(minHeight, Math.min(maxHeight, preferredHeight))}px`;
+    }
   }
 
   resizeAvatar();
