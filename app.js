@@ -43,114 +43,26 @@
     });
   }
 
-  const avatarShell = document.getElementById("avatarFrame");
-  const startCallButton = document.getElementById("startCallButton");
-  const precallScreen = document.getElementById("precallScreen");
+  // The provider's official widget owns the call UI and its start action.
+  // Hide the old iframe-only controls so the visitor has a single call launcher.
+  const oldStartButton = document.getElementById("startCallButton");
+  if (oldStartButton) {
+    oldStartButton.hidden = true;
+    oldStartButton.style.display = "none";
+  }
+
   const connectingScreen = document.getElementById("connectingScreen");
+  if (connectingScreen) connectingScreen.hidden = true;
+
+  const avatarShell = document.getElementById("avatarFrame");
+  if (avatarShell) {
+    avatarShell.classList.remove("is-connecting", "is-live", "is-expanded");
+    avatarShell.classList.add("is-idle");
+  }
+
   const callHint = document.getElementById("callHint");
-  const expandButton = document.getElementById("expandCall");
-  const closeButton = document.getElementById("closeCall");
-  let previousScrollY = 0;
-  let callFrameCreated = false;
-
-  if (!avatarShell || !startCallButton) {
-    console.error("Не найдены элементы видеозвонка.");
-    return;
+  if (callHint) {
+    callHint.innerHTML =
+      '<span class="hint-icon">🎙</span><p><strong>Готов к встрече?</strong> Нажми «Позвонить Деду Морозу» в углу экрана и разреши доступ к микрофону.</p>';
   }
-
-  function loadAvatar() {
-    if (callFrameCreated) return;
-    callFrameCreated = true;
-
-    avatarShell.classList.remove("is-idle");
-    avatarShell.classList.add("is-connecting");
-    precallScreen.hidden = true;
-    connectingScreen.hidden = false;
-    startCallButton.disabled = true;
-
-    const frame = document.createElement("iframe");
-    frame.id = "talkingAvatar";
-    frame.title = "Видеозвонок с Дедушкой Морозом";
-    frame.src = "https://app.talking-avatar.dev/agent/0bc8281e-d09e-4531-896a-23aae23cb6fe?embed=1";
-    frame.allow = "microphone; autoplay";
-    frame.allowFullscreen = true;
-
-    frame.addEventListener("load", () => {
-      connectingScreen.hidden = true;
-      avatarShell.classList.remove("is-connecting");
-      avatarShell.classList.add("is-live");
-      expandButton?.classList.remove("is-hidden");
-      if (callHint) {
-        callHint.innerHTML = '<span class="hint-icon">🎙</span><p><strong>Почти готово!</strong> В окне Talking Avatar нажми «Start call» и разреши доступ к микрофону, чтобы действительно начать разговор.</p>';
-      }
-    }, { once: true });
-
-    avatarShell.insertBefore(frame, closeButton);
-    frame.addEventListener("error", () => {
-      connectingScreen.hidden = true;
-      precallScreen.hidden = false;
-      avatarShell.classList.remove("is-connecting");
-      avatarShell.classList.add("is-idle");
-      callFrameCreated = false;
-      startCallButton.disabled = false;
-      if (callHint) {
-        callHint.innerHTML = '<span class="hint-icon">⚠️</span><p><strong>Не удалось загрузить звонок.</strong> Проверь подключение к интернету и попробуй ещё раз.</p>';
-      }
-    }, { once: true });
-  }
-
-  startCallButton.addEventListener("click", loadAvatar);
-
-  function expandVideo() {
-    if (!avatarShell.classList.contains("is-live")) return;
-    previousScrollY = window.scrollY;
-    avatarShell.classList.add("is-expanded");
-    document.body.classList.add("video-expanded");
-    expandButton?.setAttribute("aria-pressed", "true");
-    closeButton?.focus({ preventScroll: true });
-
-    if (avatarShell.requestFullscreen) {
-      const result = avatarShell.requestFullscreen();
-      if (result && typeof result.catch === "function") result.catch(() => {});
-    }
-  }
-
-  function collapseVideo() {
-    if (!avatarShell.classList.contains("is-expanded")) return;
-    if (document.fullscreenElement && document.exitFullscreen) {
-      document.exitFullscreen().catch(() => {});
-    }
-    avatarShell.classList.remove("is-expanded");
-    document.body.classList.remove("video-expanded");
-    expandButton?.setAttribute("aria-pressed", "false");
-    window.scrollTo({ top: previousScrollY, behavior: "auto" });
-    expandButton?.focus({ preventScroll: true });
-  }
-
-  expandButton?.addEventListener("click", expandVideo);
-  closeButton?.addEventListener("click", collapseVideo);
-
-  document.addEventListener("fullscreenchange", () => {
-    if (!document.fullscreenElement && avatarShell.classList.contains("is-expanded")) {
-      avatarShell.classList.remove("is-expanded");
-      document.body.classList.remove("video-expanded");
-      expandButton?.setAttribute("aria-pressed", "false");
-    }
-  });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") collapseVideo();
-  });
-
-  function resizeAvatar() {
-    if (avatarShell.classList.contains("is-expanded")) return;
-    const isSmallScreen = window.innerWidth < 480;
-    const preferredHeight = Math.round(window.innerHeight * (isSmallScreen ? 0.76 : 0.78));
-    const minHeight = isSmallScreen ? 580 : 620;
-    const maxHeight = isSmallScreen ? 700 : 780;
-    avatarShell.style.height = `${Math.max(minHeight, Math.min(maxHeight, preferredHeight))}px`;
-  }
-
-  resizeAvatar();
-  window.addEventListener("resize", resizeAvatar, { passive: true });
 })();
