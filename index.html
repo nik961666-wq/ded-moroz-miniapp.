@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b2c">
+  <title>Звонок Деду Морозу</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">❄</span><span>Звонок Деду Морозу</span></div>
+      <span class="live"><i></i> Новогодняя линия</span>
+    </header>
+
+    <section class="call-card" aria-label="Экран звонка">
+      <div class="snow snow-a">✦</div><div class="snow snow-b">❄</div><div class="snow snow-c">✧</div>
+      <div class="eyebrow">СЕВЕРНЫЙ ПОЛЮС · ОНЛАЙН</div>
+      <div class="santa-wrap" id="santaWrap">
+        <div class="halo"></div>
+        <div class="santa" id="santa">
+          <div class="hat"><div class="hat-fold"></div><div class="hat-ball"></div></div>
+          <div class="hair hair-left"></div><div class="hair hair-right"></div>
+          <div class="face">
+            <div class="brow brow-left"></div><div class="brow brow-right"></div>
+            <div class="eyes"><i></i><i></i></div>
+            <div class="nose"></div>
+            <div class="moustache"><i></i><i></i></div>
+            <div class="mouth" id="mouth"><i></i></div>
+            <div class="cheek cheek-left"></div><div class="cheek cheek-right"></div>
+          </div>
+          <div class="beard"><div class="beard-line"></div></div>
+          <div class="coat"><div class="coat-fur"></div><div class="coat-button b1"></div><div class="coat-button b2"></div></div>
+        </div>
+      </div>
+      <h1>Дедушка Мороз</h1>
+      <p class="subtitle" id="status">Ждёт тебя на волшебный звонок</p>
+      <div class="timer" id="timer">03:00</div>
+      <div class="timer-label">ВРЕМЯ ЗВОНКА</div>
+      <div class="wave" id="wave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="controls">
+      <button class="call-button" id="startBtn"><span>☎</span> Позвонить Деду Морозу</button>
+      <div class="secondary-controls">
+        <button class="round-btn" id="micBtn" disabled aria-label="Микрофон">🎙</button>
+        <button class="round-btn end-btn" id="endBtn" disabled aria-label="Завершить звонок">✕</button>
+        <button class="round-btn" id="repeatBtn" disabled aria-label="Повторить ответ">🔊</button>
+      </div>
+      <p class="hint" id="hint">Нажми на кнопку, чтобы начать разговор</p>
+    </section>
+
+    <section class="chat-panel">
+      <div class="chat-title">Наш разговор</div>
+      <div class="messages" id="messages">
+        <div class="message santa-message">Хо-хо-хо! Скоро мы с тобой познакомимся! 🎅</div>
+      </div>
+      <form id="textForm" class="text-form">
+        <input id="textInput" type="text" maxlength="180" placeholder="Напиши Деду Морозу…" autocomplete="off">
+        <button type="submit" aria-label="Отправить">➤</button>
+      </form>
+      <p class="small-note">Первая версия работает без платного ИИ: ответы пока сценарные, голос зависит от браузера и устройства.</p>
+    </section>
+    <footer>Сделано с ❄ для новогоднего чуда</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
