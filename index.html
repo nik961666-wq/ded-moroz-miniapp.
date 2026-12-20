@@ -8,7 +8,7 @@
   <meta name="description" content="Волшебный видеозвонок с Дедушкой Морозом.">
   <title>Волшебный звонок Деду Морозу</title>
   <link rel="preconnect" href="https://app.talking-avatar.dev">
-  <link rel="stylesheet" href="style.css?v=4.5">
+  <link rel="stylesheet" href="style.css?v=4.6">
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
@@ -59,14 +59,6 @@
         </div>
       </div>
 
-      <div class="hero-santa">
-        <div class="santa-halo"></div>
-        <img class="hero-santa-image" src="santa-hero.webp" alt="Дедушка Мороз улыбается и приветствует тебя">
-        <span class="hero-star star-a" aria-hidden="true">✦</span>
-        <span class="hero-star star-b" aria-hidden="true">✧</span>
-        <span class="hero-star star-c" aria-hidden="true">❄</span>
-      </div>
-
       <div class="hero-bottom">
         <span class="gold-line"></span>
         <span>МАГИЯ НАЧИНАЕТСЯ ЗДЕСЬ</span>
@@ -92,7 +84,6 @@
           <div class="precall-content">
             <span class="precall-status"><i></i> СЕВЕРНЫЙ ПОЛЮС НА СВЯЗИ</span>
             <h3>Дедушка Мороз<br><em>ждёт твоего звонка</em></h3>
-            <p>Нажми кнопку — и отправим вызов на Северный полюс.</p>
             <p class="widget-call-note">Нажми «Позвонить Деду Морозу» в углу экрана, чтобы начать видеозвонок.</p>
           </div>
         </div>
@@ -102,6 +93,11 @@
           <h3>Соединяемся с Северным полюсом…</h3>
           <p>Сейчас откроется видеосвязь</p>
         </div>
+      </div>
+
+      <div class="call-error" id="callError" role="alert" hidden>
+        <p><strong>Связь с Северным полюсом пропала.</strong> Проверь интернет и попробуй ещё раз.</p>
+        <button type="button" id="callRetry">Позвонить снова</button>
       </div>
 
       <div class="call-hint" id="callHint">
@@ -127,6 +123,6 @@
     </footer>
   </main>
 
-  <script src="app.js?v=4.5"></script>
+  <script src="app.js?v=4.6"></script>
 </body>
 </html>

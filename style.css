@@ -986,3 +986,39 @@ body.video-expanded { overflow:hidden !important;overscroll-behavior:none; }
 
 .call-header .expand-call { display:none; }
 .call-header .expand-call:not(.is-hidden) { display:inline-flex; }
+
+
+/* ===== 4.6: компактный верхний блок и сообщение об ошибке ===== */
+.intro {
+  grid-template-columns: 1fr;
+  min-height: 0;
+  padding-bottom: 46px;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(105,191,246,.16), transparent 45%),
+    linear-gradient(135deg, #173e65, #0b1c38);
+}
+.hero-copy { padding-top: 14px; }
+.intro h1 { font-size: clamp(30px, 9vw, 40px); }
+.call-error {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid rgba(255,196,128,.45);
+  border-radius: 16px;
+  background: rgba(60,28,20,.55);
+  color: #ffe9cf;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.call-error[hidden] { display: none; }
+.call-error p { margin: 0 0 10px; }
+.call-error button {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #e6c27b, #ffe2aa);
+  color: #1a2438;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+}

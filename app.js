@@ -13,19 +13,30 @@
     }
   }
 
-  // Виджет Talking Avatar подключается только после закрытия заставки,
-  // чтобы его плавающая кнопка не появлялась поверх неё.
   let widgetLoaded = false;
+  const callError = document.getElementById("callError");
+  const callRetry = document.getElementById("callRetry");
+
   const loadWidget = () => {
     if (widgetLoaded) return;
     widgetLoaded = true;
+    if (callError) callError.hidden = true;
+
     const s = document.createElement("script");
+    s.id = "talkingAvatarScript";
     s.src = "https://app.talking-avatar.dev/embed.js";
     s.setAttribute("data-agent", "0bc8281e-d09e-4531-896a-23aae23cb6fe");
     s.setAttribute("data-label", "Позвонить Деду Морозу");
     s.async = true;
+    s.onerror = () => {
+      s.remove();
+      widgetLoaded = false;
+      if (callError) callError.hidden = false;
+    };
     document.body.appendChild(s);
   };
+
+  if (callRetry) callRetry.addEventListener("click", loadWidget);
 
   const welcomeScreen = document.getElementById("welcomeScreen");
   const welcomeButton = document.getElementById("welcomeButton");
