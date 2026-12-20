@@ -13,6 +13,20 @@
     }
   }
 
+  // Виджет Talking Avatar подключается только после закрытия заставки,
+  // чтобы его плавающая кнопка не появлялась поверх неё.
+  let widgetLoaded = false;
+  const loadWidget = () => {
+    if (widgetLoaded) return;
+    widgetLoaded = true;
+    const s = document.createElement("script");
+    s.src = "https://app.talking-avatar.dev/embed.js";
+    s.setAttribute("data-agent", "0bc8281e-d09e-4531-896a-23aae23cb6fe");
+    s.setAttribute("data-label", "Позвонить Деду Морозу");
+    s.async = true;
+    document.body.appendChild(s);
+  };
+
   const welcomeScreen = document.getElementById("welcomeScreen");
   const welcomeButton = document.getElementById("welcomeButton");
 
@@ -26,6 +40,7 @@
 
       window.setTimeout(() => {
         welcomeScreen.hidden = true;
+        loadWidget();
         document.getElementById("call-title")?.scrollIntoView({
           behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
           block: "start"
@@ -65,4 +80,6 @@
     callHint.innerHTML =
       '<span class="hint-icon">🎙</span><p><strong>Готов к встрече?</strong> Нажми «Позвонить Деду Морозу» в углу экрана и разреши доступ к микрофону.</p>';
   }
+
+  if (!welcomeScreen || !welcomeButton) loadWidget();
 })();
