@@ -1,60 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<title>Звонок Деду Морозу</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#08112b">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Rubik:wght@400;500&subset=cyrillic&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071a35">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Волшебный видеозвонок с Дедушкой Морозом.">
+  <title>Волшебный звонок Деду Морозу</title>
+  <link rel="preconnect" href="https://app.talking-avatar.dev">
+  <link rel="stylesheet" href="style.css?v=4.5">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
-
-<main class="screen" id="intro">
-  <div class="snow" id="snow" aria-hidden="true"></div>
-  <header>
-    <h1>Звонок Деду Морозу</h1>
-    <p class="lead">Дедушка уже ждёт у окошка. Нажмите, и он ответит по видео.</p>
-  </header>
-
-  <div class="house" aria-hidden="true">
-    <svg viewBox="0 0 280 220">
-      <rect x="0" y="190" width="280" height="30" rx="6" fill="#dcebfa"/>
-      <path d="M40 190V100l100-62 100 62v90z" fill="#14234f" stroke="#dcebfa" stroke-width="3"/>
-      <path d="M28 104l112-70 112 70" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
-      <g class="win"><rect x="106" y="108" width="68" height="58" rx="4" fill="#f6c453"/>
-      <path d="M140 108v58M106 137h68" stroke="#14234f" stroke-width="4"/></g>
-      <path d="M100 108h80" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-      <path d="M205 80V52h14v40" fill="#14234f" stroke="#dcebfa" stroke-width="3"/>
-    </svg>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="snow-layer" aria-hidden="true">
+    <span>✦</span><span>❄</span><span>✧</span><span>❄</span><span>✦</span>
+    <span>❅</span><span>✧</span><span>❄</span><span>✦</span><span>❅</span>
+    <span>❄</span><span>✧</span><span>❅</span><span>✦</span><span>❄</span>
   </div>
 
-  <div class="dock">
-    <div class="status" id="status" role="status" aria-live="polite"></div>
-    <button class="call" id="call" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
-      <span id="label">Позвонить</span>
-    </button>
-    <p class="note">Видеозвонок откроется на весь экран</p>
+  <div class="welcome-screen" id="welcomeScreen" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-card">
+      <div class="welcome-snow" aria-hidden="true">❄ <span>✦</span> ❄</div>
+      <img class="welcome-santa" src="santa-hero.webp" alt="Дедушка Мороз приветствует тебя">
+      <p class="welcome-kicker">СЕВЕРНЫЙ ПОЛЮС ВЫХОДИТ НА СВЯЗЬ</p>
+      <h2 id="welcomeTitle">Тебя ждёт<br><em>новогоднее чудо</em></h2>
+      <p class="welcome-text">Дедушка Мороз уже готов с тобой поговорить.</p>
+      <button class="welcome-button" id="welcomeButton" type="button">
+        Войти в сказку <span aria-hidden="true">✦</span>
+      </button>
+      <p class="welcome-note">Приготовь улыбку — скоро вы встретитесь</p>
+    </div>
   </div>
-</main>
 
-<!-- Экран видеозвонка: iframe создаётся только после нажатия «Позвонить» -->
-<section class="stage" id="stage" hidden aria-label="Видеозвонок">
-  <div class="video" id="video"></div>
-  <div class="tap" id="tap"></div>
-  <div class="bar" id="bar">
-    <div class="who"><b>Дедушка Мороз</b><span id="timer">00:00</span></div>
-    <button class="fs" id="fs" type="button" aria-label="Во весь экран">⛶</button>
-  </div>
-  <div class="hang" id="hang">
-    <button class="end" id="end" type="button">Положить трубку</button>
-  </div>
-  <div class="toast" id="toast" hidden role="status">Дедушке пора к оленям. Давайте прощаться!</div>
-  <div class="msg" id="msg" hidden></div>
-</section>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Звонок Деду Морозу">
+        <span class="brand-mark">❄</span>
+        <span class="brand-name">ЗВОНОК ДЕДУ МОРОЗУ</span>
+      </a>
+      <span class="live"><i></i><span>Северный полюс онлайн</span></span>
+    </header>
 
-<script src="app.js?v=2"></script>
+    <section class="intro">
+      <div class="intro-topline">
+        <span class="eyebrow">ОСОБЕННОЕ НОВОГОДНЕЕ ЧУДО</span>
+        <span class="edition">№ 2026</span>
+      </div>
+
+      <div class="hero-copy">
+        <p class="pretitle"><span class="pretitle-star">✧</span> ВОЛШЕБНЫЙ ВИДЕОЗВОНОК</p>
+        <h1>Дедушка<br><em>Мороз</em></h1>
+        <p class="intro-description">Он уже ждёт встречи с тобой!<br class="desktop-break"> Самое время загадать желание.</p>
+        <div class="hero-details">
+          <span><b>✧</b> Настоящее новогоднее настроение</span>
+          <span><b>✧</b> Личный разговор</span>
+        </div>
+      </div>
+
+      <div class="hero-santa">
+        <div class="santa-halo"></div>
+        <img class="hero-santa-image" src="santa-hero.webp" alt="Дедушка Мороз улыбается и приветствует тебя">
+        <span class="hero-star star-a" aria-hidden="true">✦</span>
+        <span class="hero-star star-b" aria-hidden="true">✧</span>
+        <span class="hero-star star-c" aria-hidden="true">❄</span>
+      </div>
+
+      <div class="hero-bottom">
+        <span class="gold-line"></span>
+        <span>МАГИЯ НАЧИНАЕТСЯ ЗДЕСЬ</span>
+        <span class="gold-line"></span>
+      </div>
+    </section>
+
+    <section class="call-section" aria-labelledby="call-title">
+      <div class="call-header">
+        <div>
+          <p class="section-kicker">СЕВЕРНЫЙ ПОЛЮС · ПРЯМОЙ ЭФИР</p>
+          <h2 id="call-title">Твой видеозвонок</h2>
+        </div>
+        <div class="call-header-actions">
+          <div class="call-status"><span class="call-dot"></span> ЭФИР</div>
+        </div>
+      </div>
+
+      <div class="avatar-frame is-idle" id="avatarFrame">
+        <div class="precall-screen" id="precallScreen">
+          <img class="precall-image" src="santa-hero.webp" alt="Дедушка Мороз ждёт твоего звонка">
+          <div class="precall-shade"></div>
+          <div class="precall-content">
+            <span class="precall-status"><i></i> СЕВЕРНЫЙ ПОЛЮС НА СВЯЗИ</span>
+            <h3>Дедушка Мороз<br><em>ждёт твоего звонка</em></h3>
+            <p>Нажми кнопку — и отправим вызов на Северный полюс.</p>
+            <p class="widget-call-note">Нажми «Позвонить Деду Морозу» в углу экрана, чтобы начать видеозвонок.</p>
+          </div>
+        </div>
+        <div class="connecting-screen" id="connectingScreen" hidden aria-live="polite">
+          <div class="connecting-snow">❄</div>
+          <div class="connecting-spinner"></div>
+          <h3>Соединяемся с Северным полюсом…</h3>
+          <p>Сейчас откроется видеосвязь</p>
+        </div>
+      </div>
+
+      <div class="call-hint" id="callHint">
+        <span class="hint-icon">🎁</span>
+        <p><strong>Пока звонок не начат.</strong> Дедушка появится только после нажатия кнопки «Позвонить».</p>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <div class="info-icon" aria-hidden="true">🎁</div>
+      <div class="info-copy">
+        <p class="section-kicker">ПЕРЕД ВСТРЕЧЕЙ</p>
+        <h2>Подготовь своё желание</h2>
+        <p>Расскажи Дедушке, как тебя зовут, сколько тебе лет и какой подарок ты загадал на Новый год.</p>
+      </div>
+      <span class="info-spark" aria-hidden="true">✧</span>
+    </section>
+
+    <footer>
+      <span class="footer-star">✦</span>
+      <span>Сделано с ❄ для новогоднего чуда</span>
+      <span class="footer-star">✦</span>
+    </footer>
+  </main>
+
+  <script src="app.js?v=4.5"></script>
 </body>
 </html>
